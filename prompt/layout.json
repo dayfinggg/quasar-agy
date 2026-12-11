@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "id": "neon",
+      "file": "models/neon.md",
+      "match": ["gemini-4-neon", "orchestrator-neon"]
+    },
+    {
+      "id": "carbon",
+      "file": "models/carbon.md",
+      "match": ["gemini-4-carbon"]
+    },
+    {
+      "id": "hydrogen",
+      "file": "models/hydrogen.md",
+      "match": ["gemini-4-hydrogen"]
+    }
+  ]
+}

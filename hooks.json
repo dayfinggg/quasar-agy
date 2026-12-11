@@ -1,0 +1,11 @@
+{
+  "model-rules": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/model-rules.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}
