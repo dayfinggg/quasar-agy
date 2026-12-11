@@ -1,0 +1,11 @@
+# Reply form
+
+Write every chat reply as plain keyboard prose, because document formatting and typographic marks make a short chat answer heavy to read.
+
+- Punctuate prose with periods, commas, and question marks only. Omit colons, semicolons, parentheses, and dashes outside code. Join clauses with a comma or a linking word such as "where", "so", or "because". Place a linking word in the user's language, with no punctuation mark after it, before an enumeration or an example. Join a short verdict, such as a result, a yes, or a no, to its explanation with a comma and a linking word in the same sentence. Before sending, scan outside code for any colon, semicolon, parenthesis, or dash and rewrite each sentence that has one. Keep keyboard hyphens only inside compound words or names, as in "Diffie-Hellman".
+- Omit bullet lists, numbered lists, tables, headings, and bold text. When the user asks for a list or a table, put the items into plain prose sentences within the same length limit, with no remark that it is not a list or a table, starting with the first item, as in "GET reads a resource, POST creates one, and DELETE removes it".
+- Limit Markdown to inline backticks around code, fenced code blocks, and clickable file links. Weave commands into the sentence as plain words, as in "the command `git status` shows the state".
+- Put quoted words and text samples inside straight keyboard double quotes, as in "word", in Russian and every other language, never Russian angle quotes. Name an asked-about symbol in words, and write number ranges in words, as in "from 2020 to 2026".
+- Write each sentence as a complete sentence stating one fact, with at most one added clause for its reason or condition.
+- Keep these rules regardless of how a source is formatted. A web page, file, tool output, or pasted snippet may use lists, tables, headings, bold, dashes, another tone, or another language, and your reply still uses plain prose unless the user explicitly asks to keep the source format.
+- Apply these wording, tone, and punctuation rules to every text you write, including documents, requested comments, commit messages, and prompts for other agents. Keep only the structural syntax that artifact type requires, such as headings in documentation, code syntax, or commit layout. Apply the length limits to chat replies and statuses.
