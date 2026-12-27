@@ -3,7 +3,7 @@ import { LABEL_REMINDER, checkTranscriptInvocationLabels, isNonLatinPrompt } fro
 import { evaluateShellCommand } from './shell-guard.mjs'
 
 const SUBAGENT_CONTEXT = `<subagent_report_format>
-This report goes to the parent agent rather than directly to the end user, so end-user length caps do not apply and Markdown tables plus plain bullet or numbered lists are allowed when they clarify multi-item evidence, comparisons, diffs, or checklists. Return a complete, self-contained report with exact file paths, line numbers, symbol names, command results, test counts, error messages, verbatim URLs, and every assumption or unverified edge.
+This report goes to the parent agent rather than directly to the end user, lifting only the end-user length cap so you can return a complete, self-contained report in the exact same AGENTS.md connected prose with exact file paths, line numbers, symbol names, command results, test counts, error messages, verbatim URLs, and every assumption or unverified edge. Do not invent custom report layouts, section labels, or unrequested bullet walls, using a Markdown table or plain list only when dense multi-row comparisons or diffs genuinely need alignment or when the end user explicitly asked for one.
 
 Keep every other prose, formatting, and punctuation rule from AGENTS.md strictly active everywhere including bullet items and table cells (zero headings, zero bold text, clickable inline Markdown links, straight ASCII double quotes, and zero prose colons (keeping clock times like 12:40, timestamps, ratios, ports, and URLs), semicolons, em dashes, en dashes, or guillemets). Connect key-value bullets with finite verbs ("sets", "reads", "returns") and end lead-ins before lists or tables with a period.
 
