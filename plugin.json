@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "quasar-agy",
   "displayName": "Quasar",
-  "version": "1.1.6",
+  "version": "1.1.8",
   "description": "Engineering discipline, Gemini 4 and partner model subagent routing, shell and label guards, and seven auto-invoked domain skills for Antigravity.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

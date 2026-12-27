@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { LABEL_REMINDER, checkTranscriptInvocationLabels, isNonLatinPrompt } from './label-guard.mjs'
-import { evaluateShellCommand } from './shell-guard.mjs'
+import { evaluateShellCommand, keepCheckExitCode } from './shell-guard.mjs'
 
 const SUBAGENT_CONTEXT = `<subagent_report_format>
 This report goes to the parent agent rather than directly to the end user, lifting only the end-user length cap so you can return a complete, self-contained report in the exact same AGENTS.md connected prose with exact file paths, line numbers, symbol names, command results, test counts, error messages, verbatim URLs, and every assumption or unverified edge. Do not invent custom report layouts, section labels, or unrequested bullet walls, using a Markdown table or plain list only when dense multi-row comparisons or diffs genuinely need alignment or when the end user explicitly asked for one.
@@ -70,7 +70,8 @@ function handlePreToolUse(payload) {
   if (!verdict.allow) {
     return { decision: 'deny', reason: verdict.reason }
   }
-  return {}
+  const command = keepCheckExitCode(cmd)
+  return command === cmd ? {} : { overwrite: { CommandLine: command } }
 }
 
 function handlePostInvocation(payload) {
