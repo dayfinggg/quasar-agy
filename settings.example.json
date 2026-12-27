@@ -1,0 +1,19 @@
+{
+  "agentMode": "accept-edits",
+  "toolPermission": "always-proceed",
+  "enableTerminalSandbox": false,
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "always-proceed",
+  "colorScheme": "adaptive",
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ],
+  "pickerGrouping": "grouped",
+  "clearScrollbackOnResize": false,
+  "historySize": 5000,
+  "showTips": false,
+  "showFeedbackSurvey": false,
+  "notifications": true
+}

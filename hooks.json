@@ -1,0 +1,34 @@
+{
+  "quasar-session-calibration": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/quasar-hook.mjs session-start",
+        "timeout": 5
+      }
+    ]
+  },
+  "quasar-shell-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/quasar-hook.mjs pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "quasar-label-guard": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/quasar-hook.mjs post-invocation",
+        "timeout": 5
+      }
+    ]
+  }
+}

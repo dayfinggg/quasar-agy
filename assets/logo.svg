@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Quasar">
+  <defs>
+    <linearGradient id="q-ring" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <radialGradient id="q-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="45%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="28" fill="#0F172A" stroke="url(#q-ring)" stroke-width="4"/>
+  <ellipse cx="64" cy="64" rx="38" ry="15" transform="rotate(-28 64 64)" fill="none" stroke="url(#q-ring)" stroke-width="5"/>
+  <line x1="36" y1="92" x2="92" y2="36" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="64" cy="64" r="14" fill="url(#q-core)"/>
+</svg>

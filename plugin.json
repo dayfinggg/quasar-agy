@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "quasar-agy",
+  "displayName": "Quasar",
+  "version": "1.0.0",
+  "description": "Engineering discipline, Gemini 4 and partner model subagent routing, shell and label guards, and seven auto-invoked domain skills for Antigravity.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this repository for architectural bottlenecks and subtle bugs without editing files",
+    "Diagnose the failing test suite from first principles and fix the root cause",
+    "Design a vertical execution plan for the next feature and list key trade-offs"
+  ],
+  "author": {
+    "name": "dayfinggg",
+    "url": "https://github.com/dayfinggg"
+  },
+  "homepage": "https://github.com/dayfinggg/quasar-agy",
+  "repository": "https://github.com/dayfinggg/quasar-agy",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "rules",
+    "hooks",
+    "architecture",
+    "debugging",
+    "git",
+    "visual-qa",
+    "research",
+    "subagents"
+  ]
+}
