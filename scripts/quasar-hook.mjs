@@ -26,7 +26,7 @@ Unit tests pass under \`npm test\` (14 passed, 0 failed), while webhook retries 
 </subagent_report_format>`
 
 const FAST_TIER_NUDGE =
-  '<model_calibration>Silently judge every available skill YES or NO in thinking and read every YES SKILL.md (plus applicable companion references) via read_file in parallel before exploring or editing, and finish every requested target, sibling, edge case, and live verification check without stopping early.</model_calibration>'
+  '<model_calibration>Silently judge every available skill YES or NO in thinking and read every YES SKILL.md (plus applicable companion references) via read_file in parallel before exploring or editing, and finish every requested target, sibling, edge case, and live verification check without stopping early, also when the user only asks how that work is going.</model_calibration>'
 
 const FRONTIER_TIER_NUDGE =
   '<model_calibration>Run matched verification once after your final edit and stop once verified without unasked extra hardening rounds, speculative refactors, or sprawling writeups.</model_calibration>'
