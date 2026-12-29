@@ -638,7 +638,8 @@ function evaluatePowerShell(command) {
       if (paths.length === 1) {
         const s = unquote(paths[0] ?? '')
         if (isExemptFile(s) || !SOURCE_FILE.test(s)) continue
-        if (!code.includes('|')) printed.add(s)
+        const limit = /-(?:TotalCount|Head|First|Tail|Last)[\s:]+(\d+)/i.exec(after)?.[1]
+        if (!code.includes('|') && !(limit && Number(limit) <= MAX_SHORT_PEEK_LINES)) printed.add(s)
         if (s.includes('*') || printed.size > 1) return DENY_PS_READ
       }
     }
@@ -657,12 +658,25 @@ function hasBashReadLoop(rawStmt, codeStmt) {
   return BASH_FIND_EXEC_READ.test(codeStmt)
 }
 
+function exceedsShortPeek(tool, args) {
+  if (tool === 'tail' && /(?:-n\s*\+|\s\+\d)/.test(args)) return true
+  const bytes = /-c\s*(\d+)/.exec(args)
+  if (bytes?.[1]) return Number(bytes[1]) > 2048
+  const lines = /(?:^|\s)(?:-n\s*|--lines[=\s]|-)(\d+)\b/.exec(args)
+  return (lines?.[1] ? Number(lines[1]) : 10) > MAX_SHORT_PEEK_LINES
+}
+
+function isShortBashPeek(stmt) {
+  const sed = /^sed\s+-n\s+['"]?(\d+)(?:,(\d+))?p['"]?\s/i.exec(stmt)
+  if (sed?.[1]) return Number(sed[2] ?? sed[1]) - Number(sed[1]) < MAX_SHORT_PEEK_LINES
+  const peek = /^(head|tail)\s([^\r\n;|&]*)/i.exec(stmt)
+  return peek?.[1] !== undefined && !exceedsShortPeek(peek[1].toLowerCase(), peek[2] ?? '')
+}
+
 function isMultiFileBashRead(noComments) {
   const m = BASH_MULTI_READ.exec(noComments)
-  if (!m) return false
-  const tail = m[1] ?? ''
-  if (BASH_AGGREGATOR_PIPE.test(tail)) return false
-  return true
+  if (!m || isShortBashPeek(m[0].replace(/^[;&|\s]+/, ''))) return false
+  return !BASH_AGGREGATOR_PIPE.test(m[1] ?? '')
 }
 
 function isLargeBashSedRead(noComments) {
@@ -684,14 +698,7 @@ function isLargeBashCatSlice(noComments) {
   const tail = m[4] ?? ''
   if (BASH_AGGREGATOR_PIPE.test(tail)) return false
   const tool = m[2].toLowerCase()
-  if (tool === 'nl') return true
-  const flags = m[3] ?? ''
-  if (tool === 'tail' && /(?:-n\s*\+|\s\+\d)/.test(flags)) return true
-  const bytes = /-c\s*(\d+)/.exec(flags)
-  if (bytes?.[1]) return Number(bytes[1]) > 2048
-  const lines = /(?:-n\s*|-|\s+)(\d+)\b/.exec(flags)
-  const count = lines?.[1] ? Number(lines[1]) : 10
-  return count > MAX_SHORT_PEEK_LINES
+  return tool === 'nl' || exceedsShortPeek(tool, m[3] ?? '')
 }
 
 function hasRemoteLocalWritePipe(noComments, code) {
@@ -725,7 +732,7 @@ function evaluateBash(command, depth = 0) {
     const isWrite = BASH_HD_WRITE.test(code) || BASH_SED_PERL.test(code) || hasInlineWriter(code, payload)
     if (isWrite) return DENY_BASH_WRITE
     const lone = unquote(BASH_LONE_READ.exec(noComments.trim())?.[1] ?? '')
-    if (lone && !isExemptFile(lone)) printed.add(lone)
+    if (lone && !isExemptFile(lone) && !isShortBashPeek(noComments.trim())) printed.add(lone)
     if (
       printed.size > 1 ||
       hasBashReadLoop(noComments, code) ||
