@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Use when staging, committing, rebasing, merging, resolving conflicts, opening pull requests, bisecting regressions, managing branches, tags, releases, or worktrees, or inspecting large repository diffs and history, even alongside coding or debugging. Not for code edits without Git history or branch operations.
+description: Guides staging, commits, rebases, merges, conflict resolution, pull requests, bisects, branches, tags, releases, worktrees, and the inspection of large diffs and history. Use when a task commits, pushes, merges, or searches Git history, even alongside coding or debugging. Don't use for code edits without Git history or branch operations.
 ---
 
 <scope_and_calibration>

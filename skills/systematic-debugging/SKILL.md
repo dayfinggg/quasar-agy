@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when diagnosing or fixing failing tests, runtime bugs, broken calculations, crashes, 5xx errors, intermittent flakes, regressions, or latency and memory issues, even alongside Git, refactoring, or UI work. Not for trivial syntax typos or greenfield features with no broken behavior.
+description: Finds the root cause of failing tests, runtime bugs, broken calculations, crashes, 5xx errors, intermittent flakes, regressions, and latency or memory issues. Use when something works wrongly or a user reports a fault, even alongside Git, refactoring, or UI work. Don't use for trivial syntax typos or new features with no broken behavior (use the software-architecture skill instead).
 ---
 
 <scope_and_calibration>

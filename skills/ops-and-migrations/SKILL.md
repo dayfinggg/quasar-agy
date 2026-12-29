@@ -1,6 +1,6 @@
 ---
 name: ops-and-migrations
-description: Use when deploying or releasing to staging or production, restarting services, working on a remote server over SSH, or touching containers, reverse proxies, DNS, TLS, cron jobs, systemd units, databases, schema migrations, backups, or multi-host rollouts, even alongside coding or Git work. Not for purely local code edits with no server, container, proxy, or migration changes.
+description: Guides deploys, releases, restarts, remote work over SSH, containers, reverse proxies, DNS, TLS, cron jobs, systemd units, databases, schema migrations, backups, and multi-host rollouts. Use when a task deploys to staging or production or changes anything on a server or in a database, even alongside coding or Git work. Don't use for local code edits with no server, container, proxy, or migration change (use the software-architecture skill instead).
 ---
 
 <scope_and_calibration>
@@ -20,7 +20,7 @@ Validate SQL dialect differences (functions, casts, sequences, constraints, defa
 <containers_proxies_and_fleet_rollouts>
 Validate rendered configs (`nginx -t`, compose config expansion, systemd checks, cron syntax, TLS chains) and reverse-proxy forwarding headers (`Host`, `X-Forwarded-Proto`, `X-Forwarded-For`) before reloading daemons, preferring graceful reloads over full restarts. Pin production container images by immutable digest or release tag over mutable `:latest`, keep staging and production in isolated network namespaces with distinct DNS names, and separate liveness probes from dependency-aware readiness probes.
 
-For multi-host fleets, enumerate the full inventory up front, roll out and verify one canary target first, and finish remaining hosts in idempotent waves using `ssh -n -o BatchMode=yes` or `< /dev/null` inside loops so SSH never drains loop stdin and skips remaining hosts. Keep `run_command` remote shells responsive using `NotificationTimeoutSeconds`, `manage_task`, or `schedule` over blocking sleep loops.
+For multi-host fleets, enumerate the full inventory up front, roll out and verify one canary target first, and finish remaining hosts in idempotent waves using `ssh -n -o BatchMode=yes` or `< /dev/null` inside loops so SSH never drains loop stdin and skips remaining hosts. Wait for a remote job with one `run_command` that exits when the job ends or fails, never with a sleep loop or a `schedule` timer.
 </containers_proxies_and_fleet_rollouts>
 
 <incident_recovery_and_verification>

@@ -1,6 +1,6 @@
 ---
 name: plan-and-spec
-description: Use when requirements are ambiguous, major irreversible trade-offs need sign-off, or the user asks for an execution plan, vertical spec, RFC, or Architecture Decision Record before implementation. Not for clear direct fixes, routine edits, or requests asking to implement immediately.
+description: Clarifies requirements and writes execution plans, vertical specs, RFCs, and Architecture Decision Records. Use when requirements are ambiguous, major irreversible trade-offs need sign-off, or the user asks for a plan or spec before implementation. Don't use for clear fixes, routine edits, or requests to implement right away (use the software-architecture skill instead).
 ---
 
 <adaptive_mode_selection>

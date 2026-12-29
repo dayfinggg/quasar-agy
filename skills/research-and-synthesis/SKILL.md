@@ -1,6 +1,6 @@
 ---
 name: research-and-synthesis
-description: Use when a task asks to find the best modern approach, verify current versions, APIs, limits, pricing, or docs, fact-check claims, or compare tools and patterns on the web, even when paired with local coding, UI, or ops work. Not for tasks answered solely from local files or a single trivial lookup.
+description: Researches current versions, APIs, limits, pricing, and docs on the web, checks claims, and compares tools and approaches. Use when a task asks for the best modern approach, a comparison, a fact check, or a choice of technology, even when paired with local coding, UI, or ops work. Don't use for tasks answered solely from local files or by a single trivial lookup.
 ---
 
 <discovery_budget_and_prior_art>

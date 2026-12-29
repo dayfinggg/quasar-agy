@@ -1,6 +1,6 @@
 ---
 name: visual-design-qa
-description: Use when building, styling, redesigning, auditing, or fixing web or app UI, layouts, interactive components, dark or light themes, responsive breakpoints, accessibility, or visual alignment, even alongside code or research work. Not for purely backend, CLI, or non-visual tasks.
+description: Builds, styles, and checks web and app UI, layouts, interactive components, dark and light themes, responsive breakpoints, accessibility, and visual alignment. Use when creating, redesigning, auditing, or fixing anything that people see on a screen, even alongside code or research work. Don't use for purely backend, CLI, or non-visual tasks.
 ---
 
 <scope_and_calibration>
@@ -12,7 +12,9 @@ Build clear hierarchy through scale, weight, luminance contrast, proximity, and 
 
 Define a semantic typographic scale with unitless leading (`1.4` to `1.6` body, `1.1` to `1.25` display), `45-90ch` measure (`65ch` body sweet spot), `text-wrap: balance` on headings, `text-wrap: pretty` on copy, `font-variant-numeric: tabular-nums` on metrics, `overflow-wrap: break-word`, and inherited 16px+ mobile form fonts. Organize color via three-tier W3C design tokens (primitive, semantic role, component override), pairing layered color-matched shadows in light mode with stepped tonal elevation, crisp subtle borders, desaturated accents, and `color-scheme` parity in dark mode.
 
-On greenfield designs without a brand typography mandate, avoid generic AI defaults (purple-indigo gradients on white cards, uniform focal-less card grids, cramped padding, mixed inconsistent radii, gratuitous glassmorphism, uncalibrated Inter or Roboto) and design complete empty, loading, error, and overflow states.
+On greenfield designs without a brand mandate, take the palette and typefaces from the real materials, place, and audience of the subject. Avoid the looks that Gemini falls back to on its own (beige or cream with rust or terracotta, dark slate with neon purple, purple-indigo gradients on white cards, a display serif with a generic sans, uniform focal-less card grids, cards inside cards, gratuitous glassmorphism). Start each section with its heading, without a small label or badge above it, without `01` and `02` prefixes, "LIVE" dots, or all-caps micro-labels. Use at most two font families, keep text at 13px or larger, and give each section one primary button.
+
+Open news pages, blogs, dashboards, docs, and tools straight into their content. Where a hero belongs, let the headline and the picture take the full width instead of two halves, with at most 25 words of support and no row of numbers under it. Make needed pictures with `generate_image` or inline SVG, save them in the project, and never guess an external image URL. Design complete empty, loading, error, and overflow states.
 </visual_craft_and_systems>
 
 <accessibility_and_responsiveness>
